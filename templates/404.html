@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block title %}Page not found | CommunityFix{% endblock %}
+{% block content %}<section class="empty-page"><span class="eyebrow">ERROR 404</span><h1>We can't find that page.</h1><p class="muted">The page may have moved or the address may be incorrect.</p><a class="btn btn-primary" href="{{ url_for('index') }}">Back to home</a></section>{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <span class="eyebrow"><span class="eyebrow-dot"></span> BETTER COMMUNITIES START HERE</span>
+    <h1>See a problem?<br><span>Help fix it.</span></h1>
+    <p class="hero-lead">CommunityFix gives residents one simple place to report local infrastructure problems and follow every update until the issue is resolved.</p>
+    <div class="hero-actions">
+      {% if session.get('user_id') %}<a class="btn btn-primary" href="{{ url_for('new_report') }}">Report an issue <span>→</span></a>
+      {% else %}<a class="btn btn-primary" href="{{ url_for('register') }}">Get started <span>→</span></a>{% endif %}
+      <a class="btn btn-light" href="#how-it-works">How it works</a>
+    </div>
+    <div class="hero-note"><span class="avatar-stack"><i>R</i><i>A</i><i>M</i></span><span>Residents and local teams working together</span></div>
+  </div>
+  <div class="hero-art">
+    <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+    <div class="map-card">
+      <div class="map-top"><span class="map-label">COMMUNITY ACTIVITY</span><span class="live-pill">● LIVE DEMO</span></div>
+      <div class="map-visual">
+        <div class="map-road road-a"></div><div class="map-road road-b"></div><div class="map-road road-c"></div>
+        <div class="map-block block-a"></div><div class="map-block block-b"></div><div class="map-block block-c"></div><div class="map-block block-d"></div>
+        <span class="map-pin pin-a">⌖</span><span class="map-pin pin-b">⌖</span><span class="map-pin pin-c">⌖</span>
+        <div class="map-caption"><b>Community reports</b><small>Issues made visible. Progress made possible.</small></div>
+      </div>
+      <div class="map-stats"><div><b>{{ counts.total }}</b><small>Total reports</small></div><div><b>{{ counts.in_progress }}</b><small>In progress</small></div><div><b>{{ counts.resolved }}</b><small>Resolved</small></div></div>
+    </div>
+    <div class="floating-tag"><span class="tag-icon">✓</span><span><b>Every voice matters</b><small>Track your report status</small></span></div>
+  </div>
+</section>
+<section class="trust-strip"><span>REPORT LOCAL ISSUES</span><span>FOLLOW PROGRESS</span><span>BUILD BETTER PLACES</span><span>MAKE AN IMPACT</span></section>
+<section class="section" id="how-it-works">
+  <div class="section-heading"><span class="eyebrow">SIMPLE. TRANSPARENT. COMMUNITY-LED.</span><h2>From problem to progress</h2><p>Three simple steps help turn local concerns into visible action.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card"><span class="feature-icon icon-blue">01</span><h3>Report an issue</h3><p>Share what happened, where it happened, and add a photo to help explain the problem.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-green">02</span><h3>Follow updates</h3><p>Check your personal dashboard to see when your report is reviewed and assigned.</p></article>
+    <article class="feature-card"><span class="feature-icon icon-orange">03</span><h3>See progress</h3><p>Stay informed as the responsible team works toward resolving the issue.</p></article>
+  </div>
+</section>
+<section class="cta-band"><div><span class="eyebrow eyebrow-light">YOUR COMMUNITY. YOUR VOICE.</span><h2>Small reports can lead to<br>meaningful change.</h2></div><a class="btn btn-white" href="{{ url_for('register') }}">Join CommunityFix <span>→</span></a></section>
+{% endblock %}
